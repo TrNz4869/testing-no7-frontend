@@ -2,9 +2,12 @@ import { type Product } from '../types/product';
 
 interface Props {
   products: Product[];
+  onViewQR: (code: string) => void;
+  onDelete: (product: Product) => void;
 }
 
-export function ProductTable({ products }: Props) {
+
+export function ProductTable({ products, onViewQR, onDelete }: Props) {
   return (
     <div className="border border-gray-400 bg-white">
       <table className="w-full text-center border-collapse">
@@ -23,6 +26,7 @@ export function ProductTable({ products }: Props) {
               <td className="border-r border-gray-400 py-2 text-left px-4">{p.code}</td>
               <td className="border-r border-gray-400 py-2">
                 <button 
+                  onClick={() => onViewQR(p.code)}
                   className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded shadow-sm text-sm focus:outline-none"
                 >
                   QR
@@ -30,6 +34,7 @@ export function ProductTable({ products }: Props) {
               </td>
               <td className="py-2">
                 <button 
+                  onClick={() => onDelete(p)}
                   className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded shadow-sm text-sm focus:outline-none"
                 >
                   ลบ
